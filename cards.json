@@ -5,9 +5,9 @@
     "saveKey": "agcc_save_v1"
   },
   "currencies": {
-    "startingDollars": 500,
+    "startingDollars": 5000,
     "startingRelicCoins": 6,
-    "refreshCost": 3,
+    "refreshCost": 1,
     "offlineCapHours": 8,
     "autosaveSeconds": 5
   },
@@ -32,7 +32,7 @@
       "tagline": "Các nàng công chúa của những vương quốc xa xôi",
       "icon": "fa-crown",
       "color": "#ff8fb8",
-      "basePrice": 20000,
+      "basePrice": 10000,
       "appearWeight": 20,
       "productionMultiplier": 2.2
     },
@@ -42,7 +42,7 @@
       "tagline": "Những tiên nữ dạo chơi giữa nhân gian",
       "icon": "fa-wind",
       "color": "#4dd0b8",
-      "basePrice": 50000,
+      "basePrice": 20000,
       "appearWeight": 10,
       "productionMultiplier": 2.0
     },
@@ -52,7 +52,7 @@
       "tagline": "Bậc mẫu nghi cai quản cổ điện và vương quyền",
       "icon": "fa-chess-queen",
       "color": "#e8b64c",
-      "basePrice": 100000,
+      "basePrice": 50000,
       "appearWeight": 8,
       "productionMultiplier": 4.5
     },
@@ -62,7 +62,7 @@
       "tagline": "Những phù thủy quyền năng giữa đêm tối",
       "icon": "fa-hat-wizard",
       "color": "#9b5de5",
-      "basePrice": 150000,
+      "basePrice": 100000,
       "appearWeight": 7,
       "productionMultiplier": 2.8
     },
@@ -101,7 +101,7 @@
     {
       "id": "thuong",
       "name": "Thường",
-      "weight": 60,
+      "weight": 50,
       "color": "#9aa7b8",
       "productionMultiplier": 1,
       "expMultiplier": 1
@@ -117,7 +117,7 @@
     {
       "id": "gold",
       "name": "Gold",
-      "weight": 10,
+      "weight": 15,
       "color": "#f5c542",
       "productionMultiplier": 1.8,
       "expMultiplier": 1.5
@@ -125,15 +125,15 @@
     {
       "id": "platinum",
       "name": "Platinum",
-      "weight": 5,
+      "weight": 6,
       "color": "#a9e8e2",
       "productionMultiplier": 2.4,
-      "expMultiplier": 1.9
+      "expMultiplier": 2
     },
     {
       "id": "emerald",
       "name": "Emerald",
-      "weight": 2.5,
+      "weight": 4.5,
       "color": "#35d98b",
       "productionMultiplier": 3.2,
       "expMultiplier": 2.4
@@ -141,7 +141,7 @@
     {
       "id": "diamond",
       "name": "Diamond",
-      "weight": 1,
+      "weight": 2,
       "color": "#7fd4ff",
       "productionMultiplier": 4.3,
       "expMultiplier": 3
@@ -149,7 +149,7 @@
     {
       "id": "rainbow",
       "name": "Rainbow",
-      "weight": 0.7,
+      "weight": 1,
       "color": "#e879f9",
       "productionMultiplier": 5.8,
       "expMultiplier": 3.8
@@ -157,7 +157,7 @@
     {
       "id": "ray",
       "name": "Ray",
-      "weight": 0.45,
+      "weight": 0.7,
       "color": "#ffd76a",
       "productionMultiplier": 7.8,
       "expMultiplier": 4.8
@@ -165,7 +165,7 @@
     {
       "id": "legend",
       "name": "Legend",
-      "weight": 0.3,
+      "weight": 0.4,
       "color": "#ff9d47",
       "productionMultiplier": 10.5,
       "expMultiplier": 6
@@ -173,7 +173,7 @@
     {
       "id": "hero",
       "name": "Hero",
-      "weight": 0.049,
+      "weight": 0.3,
       "color": "#ff5f7a",
       "productionMultiplier": 14,
       "expMultiplier": 7.5
@@ -181,7 +181,7 @@
     {
       "id": "god",
       "name": "God",
-      "weight": 0.001,
+      "weight": 0.1,
       "color": "#ffe9a8",
       "productionMultiplier": 19,
       "expMultiplier": 9.5
@@ -209,7 +209,7 @@
       "desc": "Mở 3 pack bất kỳ",
       "type": "openPacks",
       "target": 3,
-      "reward": { "dollars": 400 }
+      "reward": { "dollars": 1000 }
     },
     {
       "id": "q_earn_2500",
@@ -254,7 +254,7 @@
       "desc": "Sưu tập 5 nhân vật khác nhau",
       "type": "collectChars",
       "target": 5,
-      "reward": { "dollars": 600 }
+      "reward": { "dollars": 1000 }
     },
     {
       "id": "q_chars_12",
@@ -263,7 +263,7 @@
       "desc": "Sưu tập 12 nhân vật khác nhau",
       "type": "collectChars",
       "target": 12,
-      "reward": { "relicCoins": 8 }
+      "reward": { "relicCoins": 12 }
     },
     {
       "id": "q_chars_24",
@@ -272,7 +272,7 @@
       "desc": "Sưu tập 24 nhân vật khác nhau",
       "type": "collectChars",
       "target": 24,
-      "reward": { "dollars": 2500, "relicCoins": 10 }
+      "reward": { "dollars": 24000, "relicCoins": 10 }
     },
     {
       "id": "q_full_ha_cap",
@@ -302,7 +302,7 @@
       "type": "collectPack",
       "packId": "tien_tran",
       "target": 9,
-      "reward": { "dollars": 500000, "relicCoins": 15 }
+      "reward": { "dollars": 1500000, "relicCoins": 15 }
     },
     {
       "id": "q_full_hoang_hau",
@@ -322,7 +322,7 @@
       "type": "collectPack",
       "packId": "phu_thuy",
       "target": 9,
-      "reward": { "dollars": 2000000, "relicCoins": 25 }
+      "reward": { "dollars": 20000000, "relicCoins": 37 }
     },
     {
       "id": "q_full_thanh_yen",
@@ -342,7 +342,7 @@
       "type": "collectPack",
       "packId": "thien_than",
       "target": 9,
-      "reward": { "dollars": 25000000, "relicCoins": 45 }
+      "reward": { "dollars": 75000000, "relicCoins": 60 }
     },
     {
       "id": "q_full_ac_quy",
@@ -352,7 +352,7 @@
       "type": "collectPack",
       "packId": "ac_quy",
       "target": 9,
-      "reward": { "dollars": 80000000, "relicCoins": 80 }
+      "reward": { "dollars": 100000000, "relicCoins": 80 }
     },
     {
       "id": "q_own_rikka_inohana",
@@ -383,6 +383,15 @@
       "rarityId": "rainbow",
       "target": 5,
       "reward": { "dollars": 4000000, "relicCoins": 25 }
+    },
+    {
+      "id": "q_chars_72",
+      "scope": "fixed",
+      "title": "Toàn Thư Linh Hồn",
+      "desc": "Sưu tập toàn bộ 72 nhân vật trong game",
+      "type": "collectChars",
+      "target": 72,
+      "reward": { "dollars": 500000000, "relicCoins": 200 }
     }
   ],
   "characters": [
@@ -399,9 +408,9 @@
     {
       "id": "low_02",
       "packId": "ha_cap",
-      "name": "Celia Claire",
-      "title": "nàng thiên tài ma pháp tóc bạc nhỏ nhắn, tốt bụng.",
-      "image": "https://i.pinimg.com/736x/d6/27/b6/d627b61fbd6e55b739ffac8a996dea72.jpg",
+      "name": "Inda Karane",
+      "title": "Dù ngoài mặt luôn cãi chày cãi cối để che giấu sự bối rối, trái tim chân thành của Karane vẫn luôn đặt trọn yêu thương vào những người cô trân quý.",
+      "image": "https://i.pinimg.com/736x/2a/93/48/2a93484f72c276b8f80efbe2c8320b79.jpg",
       "icon": "fa-cloud-rain",
       "dropWeight": 20,
       "baseProduction": 1.5
@@ -409,9 +418,9 @@
     {
       "id": "low_03",
       "packId": "ha_cap",
-      "name": "Koharu Fuyutsuki",
-      "title": "Thiếu nữ cảm nhận con người bằng tâm hồn.",
-      "image": "https://i.pinimg.com/736x/2d/41/ca/2d41cae88f26d3c4b6acedcf950fe9ba.jpg",
+      "name": "Yoshimoto Shizuka",
+      "title": "Dù thanh âm nhỏ bé khó cất thành lời, từng trang sách và ánh mắt trong veo của Shizuka vẫn kể trọn câu chuyện ấm áp nhất.",
+      "image": "https://i.pinimg.com/736x/b9/46/45/b9464518776e958611ddf66ddd6f9132.jpg",
       "icon": "fa-leaf",
       "dropWeight": 15,
       "baseProduction": 1.75
@@ -419,19 +428,19 @@
     {
       "id": "low_04",
       "packId": "ha_cap",
-      "name": "Miku Sakura",
-      "title": "Cô học sinh ngây thơ, đem lòng yêu cả trái tim.",
-      "image": "https://i.pinimg.com/736x/da/49/18/da4918a3c5172f33ca8a2ace84c39e1b.jpg",
-      "icon": "fa-wind",
+      "name": "Kusuri Yakuzen",
+      "title": "Dù trong hình hài nhỏ bé nghịch ngợm hay dáng vẻ thiếu nữ trưởng thành, trái tim say mê điều chế của Kusuri vẫn luôn bùng nổ bằng thứ cảm xúc chân thật nhất.",
+      "image": "https://i.pinimg.com/736x/d4/51/c6/d451c6b3d629d51c63fe6d59265833ee.jpg",
+      "icon": "fa-flask",
       "dropWeight": 12,
       "baseProduction": 2
     },
     {
       "id": "low_05",
       "packId": "ha_cap",
-      "name": "Saotome Atena",
-      "title": "Nữ thần công nghệ mang trái tim rực lửa.",
-      "image": "https://i.pinimg.com/1200x/71/ef/00/71ef008ea042b5ac41a29213c7216b47.jpg",
+      "name": "Mimimi Utsukushisugi",
+      "title": "Cái đẹp rạng rỡ nhất của Mimimi không nằm ở sự kiêu sa có sẵn, mà tỏa sáng từ mồ hôi nỗ lực và tấm lòng chân thành dành cho mọi người.",
+      "image": "https://i.pinimg.com/736x/f5/9b/a7/f59ba7e94a29b39412e626e0853a95ed.jpg",
       "icon": "fa-dove",
       "dropWeight": 9,
       "baseProduction": 2.2
@@ -464,7 +473,7 @@
       "image": "https://i.pinimg.com/736x/60/30/05/603005eb5aa2850ef7cffa75e46d14ca.jpg",
       "icon": "fa-music",
       "dropWeight": 4,
-      "baseProduction": 2.5
+      "baseProduction": 2.8
     },
     {
       "id": "low_09",
@@ -474,7 +483,7 @@
       "image": "https://i.pinimg.com/1200x/18/ce/11/18ce116b26e88ed98ca125905604d9f9.jpg",
       "icon": "fa-mountain",
       "dropWeight": 3,
-      "baseProduction": 2.75
+      "baseProduction": 2.6
     },
 
     {
@@ -484,8 +493,8 @@
       "title": "Cô em út năng động và giàu lòng nhân ái của nhà Nakano.",
       "image": "https://i.pinimg.com/736x/46/8f/78/468f782e955c733ebfa7b0d0c09fb4b2.jpg",
       "icon": "fa-snowflake",
-      "dropWeight": 2,
-      "baseProduction": 2.8
+      "dropWeight": 24,
+      "baseProduction": 2.65
     },
     {
       "id": "pri_02",
@@ -495,7 +504,7 @@
       "image": "https://i.pinimg.com/736x/2d/68/a7/2d68a79308082a438325c724ce20e6f4.jpg",
       "icon": "fa-spa",
       "dropWeight": 19,
-      "baseProduction": 2.9
+      "baseProduction": 2.7
     },
     {
       "id": "pri_03",
@@ -505,7 +514,7 @@
       "image": "https://i.pinimg.com/736x/1b/ac/07/1bac07d8022814144bf8c15b3aeb03e4.jpg",
       "icon": "fa-gem",
       "dropWeight": 15,
-      "baseProduction": 2.95
+      "baseProduction": 2.8
     },
     {
       "id": "pri_04",
@@ -515,7 +524,7 @@
       "image": "https://i.pinimg.com/736x/ef/e0/7a/efe07a3521a323764bea7b0c9fe3464d.jpg",
       "icon": "fa-feather",
       "dropWeight": 12,
-      "baseProduction": 3
+      "baseProduction": 2.9
     },
     {
       "id": "pri_05",
@@ -525,7 +534,7 @@
       "image": "https://i.pinimg.com/736x/bc/ff/61/bcff61bdcff6afa70bef3c8729bca3ee.jpg",
       "icon": "fa-crown",
       "dropWeight": 10,
-      "baseProduction": 3.1
+      "baseProduction": 3
     },
     {
       "id": "pri_06",
@@ -535,7 +544,7 @@
       "image": "https://i.pinimg.com/736x/97/9e/a6/979ea65cee17624e57f067a0f7ab2acd.jpg",
       "icon": "fa-water",
       "dropWeight": 8,
-      "baseProduction": 3.2
+      "baseProduction": 3.1
     },
     {
       "id": "pri_07",
@@ -545,7 +554,7 @@
       "image": "https://i.pinimg.com/1200x/64/61/81/646181f62500093f109fa5b1edbced5e.jpg",
       "icon": "fa-seedling",
       "dropWeight": 6,
-      "baseProduction": 3.25
+      "baseProduction": 3.2
     },
     {
       "id": "pri_08",
@@ -555,7 +564,7 @@
       "image": "https://i.pinimg.com/736x/d3/61/8d/d3618de5b5cc1478f0f9e8012e15a88f.jpg",
       "icon": "fa-ring",
       "dropWeight": 4,
-      "baseProduction": 3.3
+      "baseProduction": 3.25
     },
     {
       "id": "pri_09",
@@ -564,7 +573,7 @@
       "title": "Vị ngọt ấy có thể khiến mọi thứ hóa đường, nhưng để giữ trọn thứ mình yêu, Satou sẵn sàng biến cả thế giới thành tro tàn.",
       "image": "https://i.pinimg.com/736x/c2/af/53/c2af537f143081323974032c4f43c886.jpg",
       "icon": "fa-bell",
-      "dropWeight": 24,
+      "dropWeight": 2,
       "baseProduction": 3.5
     },
 
@@ -656,7 +665,7 @@
       "image": "https://i.pinimg.com/736x/c2/2d/f8/c22df8ef09fc19788bbe4b95ed4a711a.jpg",
       "icon": "fa-gem",
       "dropWeight": 3,
-      "baseProduction": 3.9
+      "baseProduction": 3.95
     },
 
     {
@@ -667,7 +676,7 @@
       "image": "https://i.pinimg.com/736x/6c/1f/d1/6c1fd153e354539a98be59b644a95694.jpg",
       "icon": "fa-moon",
       "dropWeight": 23,
-      "baseProduction": 3.6
+      "baseProduction": 3.7
     },
     {
       "id": "que_02",
@@ -677,7 +686,7 @@
       "image": "https://i.pinimg.com/736x/1a/63/c9/1a63c9e8edef1661b73e1d5792bc5529.jpg",
       "icon": "fa-fire",
       "dropWeight": 20,
-      "baseProduction": 3.65
+      "baseProduction": 3.75
     },
     {
       "id": "que_03",
@@ -687,7 +696,7 @@
       "image": "https://i.pinimg.com/736x/2c/0f/e7/2c0fe785df7f1a3ef5b492594f692e3c.jpg",
       "icon": "fa-icicles",
       "dropWeight": 14,
-      "baseProduction": 3.7
+      "baseProduction": 3.8
     },
     {
       "id": "que_04",
@@ -697,7 +706,7 @@
       "image": "https://i.pinimg.com/736x/fe/a0/55/fea0553a34fe494436d1d37ec9becaf6.jpg",
       "icon": "fa-sun",
       "dropWeight": 12,
-      "baseProduction": 3.75
+      "baseProduction": 3.85
     },
     {
       "id": "que_05",
@@ -707,7 +716,7 @@
       "image": "https://i.pinimg.com/736x/22/61/43/22614366b21b639bbbbfac590e5b1122.jpg",
       "icon": "fa-book-open",
       "dropWeight": 10,
-      "baseProduction": 3.8
+      "baseProduction": 3.9
     },
     {
       "id": "que_06",
@@ -717,7 +726,7 @@
       "image": "https://i.pinimg.com/1200x/44/d9/b2/44d9b227805d397808e753072aafa202.jpg",
       "icon": "fa-umbrella",
       "dropWeight": 8,
-      "baseProduction": 3.85
+      "baseProduction": 3.95
     },
     {
       "id": "que_07",
@@ -727,7 +736,7 @@
       "image": "https://i.pinimg.com/736x/7d/ce/47/7dce47d808d5d44eee778b79e0418787.jpg",
       "icon": "fa-chess-queen",
       "dropWeight": 6,
-      "baseProduction": 3.9
+      "baseProduction": 4
     },
     {
       "id": "que_08",
@@ -737,108 +746,108 @@
       "image": "https://i.pinimg.com/736x/d4/cd/23/d4cd235738962208502dc4913aad78df.jpg",
       "icon": "fa-cloud-moon",
       "dropWeight": 4,
-      "baseProduction": 3.95
+      "baseProduction": 4.1
     },
     {
       "id": "que_09",
       "packId": "hoang_hau",
       "name": "Rikka Inohana",
       "title": "Giữa những thanh âm đêm khuya đầy biến động, Rikka giữ nhịp bước vững vàng để biến hoài bão của mình thành hiện thực.",
-      "image": "https://i.pinimg.com/736x/7d/ce/47/7dce47d808d5d44eee778b79e0418787.jpg",
+      "image": "https://i.pinimg.com/736x/b1/97/8e/b1978e2981e08b319e058acac9302ae7.jpg",
       "icon": "fa-scroll",
       "dropWeight": 3,
-      "baseProduction": 4
+      "baseProduction": 4.2
     },
 
     {
       "id": "pt_01",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 1] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Noa Akizuki",
+      "title": "Dưới dáng vẻ nhỏ nhắn ngọt ngào như một giấc mơ vô hại, Noa lại là quân bài bất ngờ xoay chuyển cục diện theo cách chẳng ai lường trước.",
+      "image": "https://i.pinimg.com/1200x/e0/f5/ec/e0f5ec7c18c080ffe433b8751389c1c6.jpg",
       "icon": "fa-hat-wizard",
       "dropWeight": 25,
-      "baseProduction": 3.0
+      "baseProduction": 3.7
     },
     {
       "id": "pt_02",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 2] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Furuhashi Fumino",
+      "title": "Dẫu những con số có thể làm chùn bước ngoài trang giấy, tâm hồn văn chương và ước mơ ngắm sao của Fumino vẫn luôn tỏa sáng dịu dàng trên bầu trời đêm.",
+      "image": "https://i.pinimg.com/1200x/3f/55/53/3f555330b9e5d07928be360c1d4fd77c.jpg",
       "icon": "fa-wand-sparkles",
       "dropWeight": 20,
-      "baseProduction": 3.1
+      "baseProduction": 3.75
     },
     {
       "id": "pt_03",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 3] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Koharu Fuyutsuki",
+      "title": "Dưới bầu trời đêm yên ả hay ánh nắng ban ngày trong trẻo, nụ cười dịu dàng của Koharu vẫn giữ trọn một miền cảm xúc sâu lắng khó quên.",
+      "image": "https://i.pinimg.com/736x/2d/41/ca/2d41cae88f26d3c4b6acedcf950fe9ba.jpg",
       "icon": "fa-book-skull",
       "dropWeight": 15,
-      "baseProduction": 3.2
+      "baseProduction": 3.8
     },
     {
       "id": "pt_04",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 4] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Miku Sakura",
+      "title": "Dù đôi tay còn khẽ ngập ngừng trước những rung động đầu đời, nét chân thành và dịu dàng của Miku vẫn đủ làm lòng người chững lại.",
+      "image": "https://i.pinimg.com/736x/da/49/18/da4918a3c5172f33ca8a2ace84c39e1b.jpg",
       "icon": "fa-flask-vial",
       "dropWeight": 12,
-      "baseProduction": 3.3
+      "baseProduction": 3.85
     },
     {
       "id": "pt_05",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 5] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Saotome Atena",
+      "title": "Dù khoác lên dáng vẻ dịu dàng và đôi má khẽ ửng hồng đầy bối rối, Atena vẫn mang nét gần gũi ấm áp khiến người xung quanh khó lòng dửng dưng.",
+      "image": "https://i.pinimg.com/1200x/71/ef/00/71ef008ea042b5ac41a29213c7216b47.jpg",
       "icon": "fa-moon",
       "dropWeight": 10,
-      "baseProduction": 3.4
+      "baseProduction": 3.9
     },
     {
       "id": "pt_06",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 6] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Itchika Nakano",
+      "title": "Dù khoác lên nụ cười điềm đạm của người chị cả, trái tim Ichika vẫn có những phút rung động và giằng xé chân thật đến nao lòng.",
+      "image": "https://i.pinimg.com/736x/53/b4/10/53b410bbae0dc70feac21579cf002798.jpg",
       "icon": "fa-star",
       "dropWeight": 7,
-      "baseProduction": 3.5
+      "baseProduction": 4
     },
     {
       "id": "pt_07",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 7] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Celia Claire",
+      "title": "nàng thiên tài ma pháp tóc bạc nhỏ nhắn, tốt bụng.",
+      "image": "https://i.pinimg.com/736x/d6/27/b6/d627b61fbd6e55b739ffac8a996dea72.jpg",
       "icon": "fa-eye",
       "dropWeight": 5,
-      "baseProduction": 3.6
+      "baseProduction": 4.1
     },
     {
       "id": "pt_08",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 8] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Tsukasa Yuzaki",
+      "title": "Dẫu bước đi qua dòng chảy dài của năm tháng, điều giữ nhịp cho trái tim Tsukasa vẫn là sự dịu dàng bình yên nơi mái ấm hiện tại.",
+      "image": "https://i.pinimg.com/736x/1a/63/c9/1a63c9e8edef1661b73e1d5792bc5529.jpg",
       "icon": "fa-hand-sparkles",
       "dropWeight": 4,
-      "baseProduction": 3.7
+      "baseProduction": 4.2
     },
     {
       "id": "pt_09",
       "packId": "phu_thuy",
-      "name": "[Phù Thủy 9] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
-      "icon": "fa-fire",
+      "name": "Ruka Sarashina",
+      "title": "Dẫu từng sống giữa những tháng ngày lặng lẽ thiếu nhịp rung cảm, một khi trái tim đã đập rộn ràng, Ruka luôn chọn yêu hết mình chẳng hề toan tính.",
+      "image": "https://i.pinimg.com/1200x/a5/f5/6f/a5f56ff743e65dccba4e7503f49df216.jpg",
+      "icon": "fa-ribbon",
       "dropWeight": 2,
-      "baseProduction": 3.9
+      "baseProduction": 4.6
     },
 
     {
@@ -849,7 +858,7 @@
       "image": "https://i.pinimg.com/1200x/fc/8d/bb/fc8dbb036d028b37df42e5ffe82c15cd.jpg",
       "icon": "fa-yin-yang",
       "dropWeight": 26,
-      "baseProduction": 3.9
+      "baseProduction": 4
     },
     {
       "id": "thy_02",
@@ -859,7 +868,7 @@
       "image": "https://i.pinimg.com/736x/e7/9a/dc/e79adccc44c615bde21f00c60f7c7d6e.jpg",
       "icon": "fa-shield-halved",
       "dropWeight": 18,
-      "baseProduction": 3.95
+      "baseProduction": 4.1
     },
     {
       "id": "thy_03",
@@ -869,7 +878,7 @@
       "image": "https://i.pinimg.com/1200x/8f/1a/ba/8f1aba3884f33fcbe60817cb476de140.jpg",
       "icon": "fa-dragon",
       "dropWeight": 15,
-      "baseProduction": 4
+      "baseProduction": 4.2
     },
     {
       "id": "thy_04",
@@ -879,7 +888,7 @@
       "image": "https://i.pinimg.com/736x/60/77/d9/6077d9977e78b159576acc9f6148cefa.jpg",
       "icon": "fa-meteor",
       "dropWeight": 11,
-      "baseProduction": 4.2
+      "baseProduction": 4.25
     },
     {
       "id": "thy_05",
@@ -935,59 +944,59 @@
     {
       "id": "th_01",
       "packId": "thien_than",
-      "name": "[Thiên Thần 1] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Nino Nakano",
+      "title": "Dù từng dựng lên hàng rào gai góc để bảo vệ thế giới của riêng mình, một khi đã mở lòng, Nino luôn tiến thẳng về phía trước bằng sự chân thành chẳng hề giấu giếm.",
+      "image": "https://i.pinimg.com/736x/b6/81/85/b68185820141bcef82ea4b28d0ab4b6d.jpg",
       "icon": "fa-sun",
-      "dropWeight": 30,
-      "baseProduction": 4.0
+      "dropWeight": 25,
+      "baseProduction": 4.2
     },
     {
       "id": "th_02",
       "packId": "thien_than",
-      "name": "[Thiên Thần 2] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Chizuru Mizuhara",
+      "title": "Dẫu nụ cười chuyên nghiệp có thể che giấu mọi mệt mỏi trước ánh nhìn người ngoài, trái tim Chizuru vẫn luôn tìm kiếm một nơi để được sống thật và dựa vào.",
+      "image": "https://i.pinimg.com/736x/31/85/e7/3185e7ac6c9155d0bae42e49d2574901.jpg",
       "icon": "fa-dove",
       "dropWeight": 20,
-      "baseProduction": 4.1
+      "baseProduction": 4.25
     },
     {
       "id": "th_03",
       "packId": "thien_than",
-      "name": "[Thiên Thần 3] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Chika Fujiwara",
+      "title": "Dẫu mọi tính toán cầu kỳ có thể giăng kín căn phòng, sự vô tư và bùng nổ bất ngờ của Chika vẫn đủ sức đảo lộn tất cả chỉ bằng một nụ cười.",
+      "image": "https://i.pinimg.com/1200x/4d/aa/ee/4daaee9d324e990ce2f4087f105f93ab.jpg",
       "icon": "fa-star",
       "dropWeight": 15,
-      "baseProduction": 4.2
+      "baseProduction": 4.35
     },
     {
       "id": "th_04",
       "packId": "thien_than",
-      "name": "[Thiên Thần 4] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
-      "icon": "fa-cloud-sun",
-      "dropWeight": 10,
-      "baseProduction": 4.3
+      "name": "Marin Kitagawa",
+      "title": "Dưới ánh nắng rực rỡ của sự phóng khoáng và đam mê không giấu giếm, Marin luôn biến từng bộ trang phục lẫn từng rung động thành ánh sáng rực rỡ nhất.",
+      "image": "https://i.pinimg.com/736x/b9/47/ec/b947ec0062858ea9a797a2b3ad0a5d21.jpg",
+      "icon": "fa-colon-sign",
+      "dropWeight": 12,
+      "baseProduction": 4.4
     },
     {
       "id": "th_05",
       "packId": "thien_than",
-      "name": "[Thiên Thần 5] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Hori Kyouko",
+      "title": "Dẫu ngoài cánh cổng trường là hình mẫu rạng rỡ khiến bao người ngưỡng mộ, chỉ khi trút bỏ lớp vỏ hoàn hảo ấy, Hori mới thực sự được là chính mình.",
+      "image": "https://i.pinimg.com/1200x/29/ed/05/29ed057fe9d0c3ea68abbcf8f0d82475.jpg",
       "icon": "fa-hands-holding-child",
-      "dropWeight": 8,
-      "baseProduction": 4.4
+      "dropWeight": 10,
+      "baseProduction": 4.45
     },
     {
       "id": "th_06",
       "packId": "thien_than",
-      "name": "[Thiên Thần 6] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Micchon Shikimori",
+      "title": "Không chỉ dừng lại ở nét dễ thương dịu dàng thường nhật, Shikimori còn tỏa sáng bằng bản lĩnh sắc sảo và sự che chở trọn vẹn dành cho người cô thương.",
+      "image": "https://i.pinimg.com/736x/72/c1/af/72c1af781d1a4e8a424e9aaadd82cabb.jpg",
       "icon": "fa-lightbulb",
       "dropWeight": 8,
       "baseProduction": 4.5
@@ -995,9 +1004,9 @@
     {
       "id": "th_07",
       "packId": "thien_than",
-      "name": "[Thiên Thần 7] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Chitoge Kirisaki",
+      "title": "Dẫu khởi đầu từ một lời hứa giả vờ đầy rắc rối và những màn cãi vã không hồi kết, chiếc nơ đỏ của Chitoge vẫn dẫn lối về đúng nhịp đập chân thật nhất của trái tim.",
+      "image": "https://i.pinimg.com/736x/92/38/87/923887873daad977ce5b9e16710356ef.jpg",
       "icon": "fa-shield-halved",
       "dropWeight": 5,
       "baseProduction": 4.6
@@ -1005,9 +1014,9 @@
     {
       "id": "th_08",
       "packId": "thien_than",
-      "name": "[Thiên Thần 8] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Tokisaki Kurumi",
+      "title": "Dẫu đôi tay nhuốm đầy bóng tối của kẻ thao túng thời gian và gánh trọn tiếng xấu ác mộng, từng viên đạn của Kurumi vẫn chỉ nhắm về một mục đích duy nhất: viết lại bi kịch ban đầu.",
+      "image": "https://i.pinimg.com/736x/e9/5e/06/e95e063d4e100af5d8089830b88b0832.jpg",
       "icon": "fa-wand-magic-sparkles",
       "dropWeight": 3,
       "baseProduction": 4.7
@@ -1015,30 +1024,30 @@
     {
       "id": "th_09",
       "packId": "thien_than",
-      "name": "[Thiên Thần 9] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Yatogami Tohka",
+      "title": "Dẫu từng bước vào thế giới với lưỡi kiếm sắc lạnh và nỗi cô độc của kẻ bị ruồng bỏ, trái tim thuần khiết của Tohka vẫn rực sáng bởi niềm tin và tình yêu đời thường.",
+      "image": "https://i.pinimg.com/736x/52/ec/2b/52ec2ba563e0292bbb197b2b89ed0de9.jpg",
       "icon": "fa-crown",
-      "dropWeight": 1,
+      "dropWeight": 2,
       "baseProduction": 4.9
     },
 
     {
       "id": "aq_01",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 1] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Yuigahama Yui",
+      "title": "Dẫu nụ cười tươi tắn luôn sẵn sàng giữ trọn vẹn bầu không khí ấm áp cho mọi người, trái tim Yui vẫn khẽ mong một ngày có thể nói ra điều ước của chính mình.",
+      "image": "https://i.pinimg.com/1200x/f0/19/a8/f019a8f59d4a86f6bf4fc0751b2898a8.jpg",
       "icon": "fa-skull",
       "dropWeight": 20,
-      "baseProduction": 4.2
+      "baseProduction": 4.25
     },
     {
       "id": "aq_02",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 2] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Rem",
+      "title": "Dẫu từng mang mặc cảm lặng lẽ đứng sau bóng dáng người chị sinh đôi, trái tim Rem vẫn đủ sức tỏa sáng rực rỡ khi chọn tin tưởng và bước cùng người mình yêu.",
+      "image": "https://i.pinimg.com/736x/40/ec/45/40ec45dfdb21680d56bebe8674cd74c0.jpg",
       "icon": "fa-fire-flame-curved",
       "dropWeight": 20,
       "baseProduction": 4.3
@@ -1046,9 +1055,9 @@
     {
       "id": "aq_03",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 3] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Ram",
+      "title": "Dẫu lời nói luôn sắc bén và kiêu kỳ đến mức khiến người nghe phải chững lại, sâu bên trong Ram vẫn giữ trọn sự trung thành, tự trọng và yêu thương rất riêng.",
+      "image": "https://i.pinimg.com/736x/b4/c2/c7/b4c2c798253099777853233ed80b7311.jpg",
       "icon": "fa-ghost",
       "dropWeight": 18,
       "baseProduction": 4.4
@@ -1056,19 +1065,19 @@
     {
       "id": "aq_04",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 4] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
-      "icon": "fa-spider",
+      "name": "Natsumi Kyouno",
+      "title": "Dẫu dùng phép biến hóa để khoác lên muôn vàn dáng vẻ khác biệt, điều Natsumi thực sự khao khát vẫn là được yêu thương ngay cả khi giữ nguyên bản thân.",
+      "image": "https://i.pinimg.com/736x/a9/d9/bf/a9d9bf8b031f370f41ed04d2b80bb1c8.jpg",
+      "icon": "fa-broom",
       "dropWeight": 16,
       "baseProduction": 4.5
     },
     {
       "id": "aq_05",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 5] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Villhaze",
+      "title": "Dẫu thế giới ngoài kia có hỗn loạn hay hiểm nguy đến đâu, Villhaze vẫn luôn là thanh kiếm sắc bén nhất đứng sau lưng tiểu thư mình tôn thờ.",
+      "image": "https://i.pinimg.com/736x/91/ae/a6/91aea6c6c2712dacf5391e010e06e7c9.jpg",
       "icon": "fa-bone",
       "dropWeight": 10,
       "baseProduction": 4.6
@@ -1076,29 +1085,29 @@
     {
       "id": "aq_06",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 6] - Thay tên",
+      "name": "Lucy Heartfilia",
       "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
-      "icon": "fa-skull-crossbones",
+      "image": "https://i.pinimg.com/1200x/4b/6b/da/4b6bda208a3c3583c1432d37025f4c32.jpg",
+      "icon": "fa-ankh",
       "dropWeight": 6,
       "baseProduction": 4.7
     },
     {
       "id": "aq_07",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 7] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
-      "icon": "fa-hand-fist",
+      "name": "Makima",
+      "title": "Dẫu nụ cười dịu dàng và ánh mắt vàng đồng có thể khiến vạn vật ngoan ngoãn cúi đầu, sâu bên trong Makima vẫn là màn sương lạnh lùng của kẻ khao khát sự thấu hiểu nhưng lại chỉ biết nắm giữ bằng quyền lực.",
+      "image": "https://i.pinimg.com/736x/ef/26/71/ef2671102b52b630f6d2590b9e09678b.jpg",
+      "icon": "fa-brain",
       "dropWeight": 4,
       "baseProduction": 4.8
     },
     {
       "id": "aq_08",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 8] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Reze",
+      "title": "Dẫu nụ cười dịu dàng dưới cơn mưa rào có thể khiến trái tim rung động tức thì, sâu bên trong Reze vẫn là ngòi nổ bùng cháy giữa khát vọng tự do và hiện thực nghiệt ngã.",
+      "image": "https://i.pinimg.com/736x/66/e8/d3/66e8d34c4c47d17c23f842cfb8b125a7.jpg",
       "icon": "fa-eye",
       "dropWeight": 4,
       "baseProduction": 4.9
@@ -1106,12 +1115,12 @@
     {
       "id": "aq_09",
       "packId": "ac_quy",
-      "name": "[Ác Quỷ 9] - Thay tên",
-      "title": "Mô tả nhân vật - bạn tự điền",
-      "image": "",
+      "name": "Mai Sakurajima",
+      "title": "Dù thế giới có quên mất hình bóng, ánh nhìn của anh vẫn giữ nguyên vẹn một Mai Sakurajima rực rỡ nhất.",
+      "image": "https://i.pinimg.com/736x/fa/15/1f/fa151ff4ab1f9c0712823e336bc10f71.jpg",
       "icon": "fa-dragon",
       "dropWeight": 2,
-      "baseProduction": 5.1
+      "baseProduction": 5
     }
   ]
 }
