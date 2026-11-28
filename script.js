@@ -81,6 +81,9 @@ const ui = {
   questDone: new Set(),
   openNotified: new Set(),
   saveWarned: false,
+  upgChar: null,
+  gradeSpinning: false,
+  gradeReel: null,
 };
 const SAVE_VERSION = 1;
 const MAX_TICK_SECONDS = 3600;
@@ -91,15 +94,53 @@ const MAX_OPENING = 6;
 const OPEN_SECONDS = {
   ha_cap: 30,
   cong_chua: 120,
+  tien_tran: 180,
   hoang_hau: 300,
+  phu_thuy: 360,
   thanh_yen: 600,
+  thien_than: 720,
+  ac_quy: 840,
 };
 const RELIC_PRICE = {
   ha_cap: 2,
   cong_chua: 3,
+  tien_tran: 4,
   hoang_hau: 6,
+  phu_thuy: 7,
   thanh_yen: 11,
+  thien_than: 12,
+  ac_quy: 13,
 };
+const GRADES = [
+  { id: "F", mult: 1, weight: 33.9, color: "#9aa7b8" },
+  { id: "E", mult: 1.2, weight: 24, color: "#cdd6e4" },
+  { id: "D", mult: 1.45, weight: 16, color: "#57c7a3" },
+  { id: "C", mult: 1.75, weight: 10, color: "#35d98b" },
+  { id: "B", mult: 2.1, weight: 6.5, color: "#7fd4ff" },
+  { id: "A", mult: 2.6, weight: 4.2, color: "#6ea8ff" },
+  { id: "S", mult: 3.2, weight: 2.5, color: "#f5c542" },
+  { id: "SS", mult: 4, weight: 1.4, color: "#ffd76a" },
+  { id: "SSS", mult: 5, weight: 0.75, color: "#ff9d47" },
+  { id: "X", mult: 6.5, weight: 0.4, color: "#ff8fb8" },
+  { id: "XX", mult: 8.5, weight: 0.2, color: "#ff5f7a" },
+  { id: "Z", mult: 11, weight: 0.1, color: "#e879f9" },
+  { id: "ZZ", mult: 15, weight: 0.05, color: "#ffe9a8" },
+];
+const GRADE_MAX = GRADES.length - 1;
+const GRADE_PITY = 10;
+const gradeOf = (entry) =>
+  clamp(Math.floor(Number(entry?.grade) || 0), 0, GRADE_MAX);
+const pityOf = (entry) =>
+  clamp(Math.floor(Number(entry?.gradePity) || 0), 0, GRADE_PITY - 1);
+const gradeChip = (g) =>
+  `<span class="grade-chip" style="--gc:${GRADES[g].color}" title="Phẩm chữ ${GRADES[g].id} · hệ số sản xuất ×${GRADES[g].mult}">${GRADES[g].id}</span>`;
+const gradeRollCost = (char, g) =>
+  Math.round(DB.packs[char.packId].basePrice * 0.5 * Math.pow(1.9, g));
+const rollGradeIdx = () =>
+  weightedPick(
+    GRADES.map((_, i) => i),
+    (i) => GRADES[i].weight,
+  );
 const relicPriceFor = (packId) =>
   Math.max(1, Math.floor(RELIC_PRICE[packId] ?? 5));
 
@@ -416,6 +457,9 @@ function loadState() {
           CFG.economy.level.maxLevel,
         ),
         exp: num(e.exp, 0),
+        grade: clamp(Math.floor(num(e.grade, 0)), 0, GRADE_MAX),
+        gradePity: clamp(Math.floor(num(e.gradePity, 0)), 0, GRADE_PITY - 1),
+        rolls: Math.floor(num(e.rolls, 0)),
       };
     }
   }
@@ -471,6 +515,9 @@ function saveState() {
 
 /* ---------- Kinh tế ---------- */
 const PACK_PRICE_GROWTH = 1.25;
+const SUMMON_BASE_COST = 100;
+const SUMMON_COST_PER_CARD = 100;
+const summonCost = () => SUMMON_BASE_COST + ownedCount() * SUMMON_COST_PER_CARD;
 
 const ownedInPack = (packId) =>
   DB.byPack[packId].filter((c) => state.collection[c.id]).length;
@@ -502,7 +549,8 @@ function productionOf(char, entry) {
     pack.productionMultiplier *
     rar.productionMultiplier *
     scarcityMult(char.dropWeight) *
-    levelMult
+    levelMult *
+    GRADES[gradeOf(entry)].mult
   );
 }
 function totalRate() {
@@ -554,11 +602,23 @@ function doSummon() {
     );
     return;
   }
+  const cost = summonCost();
+  if (state.dollars < cost) {
+    toast(
+      `Không đủ Dollar! Triệu hồi cần ${fmt(cost)}$, bạn có ${fmt(state.dollars)}$.`,
+      "error",
+    );
+    AudioSys.play("error");
+    return;
+  }
+  state.dollars -= cost;
   state.slots = generateTrio();
   saveState();
+  renderHUD();
   renderMachine();
   renderTrio(true);
   AudioSys.play("summon");
+  toast(`Đã triệu hồi bộ ba mới (−${fmt(cost)}$).`, "gold");
 }
 function applyCharacter(charId, rarityIdx) {
   const out = {
@@ -570,7 +630,14 @@ function applyCharacter(charId, rarityIdx) {
   };
   let entry = state.collection[charId];
   if (!entry) {
-    state.collection[charId] = { rarity: rarityIdx, level: 1, exp: 0 };
+    state.collection[charId] = {
+      rarity: rarityIdx,
+      level: 1,
+      exp: 0,
+      grade: 0,
+      gradePity: 0,
+      rolls: 0,
+    };
     out.isNew = true;
     return out;
   }
@@ -875,6 +942,7 @@ function updateShopAffordUI() {
     if (lbl) lbl.textContent = c;
     all.classList.toggle("cant-afford", rc < c);
   }
+  updateUpgradeAffordUI();
 }
 
 function openQueuedPack(uid) {
@@ -1375,7 +1443,7 @@ function cardHTML(char, entry, mode) {
       <div class="card-name">${owned ? esc(char.name) : "???"}</div>
       ${
         owned
-          ? `<div class="card-meta"><span class="rarity-chip r${rIdx}">${esc(DB.rarities[rIdx].name)}</span><span class="lv-chip">Lv ${entry.level}</span></div>
+          ? `<div class="card-meta"><span class="rarity-chip r${rIdx}">${esc(DB.rarities[rIdx].name)}</span><span class="lv-chip">Lv ${entry.level}</span>${gradeChip(gradeOf(entry))}${gradeChip(gradeOf(entry))}</div>
            <div class="card-prod"><i class="fa-solid fa-coins"></i>${fmtRate(prod)}$/s</div>`
           : `<div class="card-lock"><i class="fa-solid fa-lock"></i><span>Chưa khám phá</span></div>`
       }
@@ -1392,6 +1460,9 @@ function renderHUD() {
   $("#hud-relic").textContent = fmt(state.relicCoins);
   $("#hud-owned").textContent = `${ownedCount()}/${CFG.characters.length}`;
   $("#hud-pending").textContent = "+" + fmt(state.pendingIncome) + "$";
+  const sbtn = $("#summon-btn");
+  if (sbtn && !sbtn.disabled)
+    sbtn.classList.toggle("cant-afford", state.dollars < summonCost());
 }
 function renderSound() {
   const on = state.settings.sound;
@@ -1417,14 +1488,16 @@ function renderMachine() {
     .join("");
   const pending =
     state.slots && state.slots.some((s) => s.status === "pending");
+  const cost = summonCost();
   const btn = $("#summon-btn");
   btn.disabled = !!pending;
   btn.classList.toggle("ready", !!state.slots && !pending);
+  btn.classList.toggle("cant-afford", !pending && state.dollars < cost);
+  const sub = $(".summon-sub", btn);
+  if (sub) sub.textContent = pending ? "ĐANG CHỜ" : `${fmt(cost)}$ / LƯỢT`;
   $("#summon-hint").textContent = pending
     ? "Mở hoặc bỏ qua các pack còn lại để triệu hồi lượt mới."
-    : state.slots
-      ? "Bộ ba đã xong - sẵn sàng triệu hồi lượt tiếp theo!"
-      : "Tạo 3 lựa chọn pack ngẫu nhiên - chưa trừ tiền cho đến khi bạn bấm Mua & Mở.";
+    : `Triệu hồi tốn ${fmt(cost)}$ (${fmt(SUMMON_BASE_COST)}$ + ${fmt(SUMMON_COST_PER_CARD)}$ × mỗi thẻ đã sở hữu) — tiền mua pack chỉ trừ khi bấm Mua & Mở.`;
   $("#refresh-cost").textContent = CFG.currencies.refreshCost;
   $("#refresh-btn").disabled = !pending;
   $("#refresh-btn").title = pending
@@ -1671,6 +1744,257 @@ function flipBook(dir) {
   }, 385);
 }
 
+/* ---------- Máy gacha phẩm chữ ---------- */
+function renderUpgradeMachine() {
+  const wrap = $("#upgrade-body");
+  if (!wrap) return;
+  const ownedIds = Object.keys(state.collection);
+  if (!ownedIds.length) {
+    ui.upgChar = null;
+    wrap.innerHTML = `<div class="empty-note">Chưa có nhân vật nào để quay phẩm — hãy triệu hồi ở Sảnh trước.</div>`;
+    return;
+  }
+  if (!ui.upgChar || !state.collection[ui.upgChar]) {
+    let best = ownedIds[0],
+      bestRate = -1;
+    for (const id of ownedIds) {
+      const r = productionOf(DB.chars[id], state.collection[id]);
+      if (r > bestRate) {
+        bestRate = r;
+        best = id;
+      }
+    }
+    ui.upgChar = best;
+    ui.gradeReel = null;
+  }
+  const char = DB.chars[ui.upgChar];
+  const entry = state.collection[ui.upgChar];
+  const g = gradeOf(entry);
+  const pity = pityOf(entry);
+  const pack = DB.packs[char.packId];
+  const maxed = g >= GRADE_MAX;
+  const cost = maxed ? 0 : gradeRollCost(char, g);
+  const dis = ui.gradeSpinning ? "disabled" : "";
+
+  const options = CFG.packs
+    .map((p) => {
+      const list = DB.byPack[p.id].filter((c) => state.collection[c.id]);
+      if (!list.length) return "";
+      return `<optgroup label="${esc(p.name)}">${list
+        .map((c) => {
+          const e = state.collection[c.id];
+          return `<option value="${esc(c.id)}" ${c.id === ui.upgChar ? "selected" : ""}>[${GRADES[gradeOf(e)].id}] ${esc(c.name)} · Lv ${e.level}</option>`;
+        })
+        .join("")}</optgroup>`;
+    })
+    .join("");
+
+  const ladder = GRADES.map((gr, i) => {
+    const st =
+      i < g ? "passed" : i === g ? "current" : i === g + 1 ? "next" : "future";
+    return `<span class="upg-step ${st}" style="--gc:${gr.color}" title="Phẩm ${gr.id} · ×${gr.mult} sản lượng"><b>${gr.id}</b><small>×${gr.mult}</small></span>`;
+  }).join(`<i class="upg-arrow fa-solid fa-angle-right"></i>`);
+
+  const reel =
+    ui.gradeReel && ui.gradeReel.charId === ui.upgChar ? ui.gradeReel : null;
+  const shown = reel ? reel.idx : g;
+  const reelNote = reel
+    ? reel.forced
+      ? `<span class="gr-note forced"><i class="fa-solid fa-shield-heart"></i> BẢO HIỂM KÍCH HOẠT — +1 bậc!</span>`
+      : reel.improved
+        ? `<span class="gr-note up"><i class="fa-solid fa-angles-up"></i> LÊN PHẨM! ${GRADES[reel.from].id} → ${GRADES[reel.idx].id}</span>`
+        : `<span class="gr-note stay">Chưa vượt phẩm ${GRADES[g].id} — bảo hiểm ${pity}/${GRADE_PITY}</span>`
+    : maxed
+      ? `<span class="gr-note forced"><i class="fa-solid fa-crown"></i> Phẩm chữ tối đa!</span>`
+      : `<span class="gr-note idle">Phẩm hiện tại — quay để thử vận may</span>`;
+
+  const odds = GRADES.map(
+    (gr, i) =>
+      `<span class="go-chip ${i > g ? "win" : ""}" style="--gc:${gr.color}" title="Tỉ lệ quay ra ${gr.id} · ×${gr.mult} sản lượng"><b>${gr.id}</b><small>${fmtRate(gr.weight)}%</small></span>`,
+  ).join("");
+
+  wrap.innerHTML = `
+    <div class="upg-left">
+      <label class="upg-label" for="upg-select"><i class="fa-solid fa-user-pen"></i> Chọn nhân vật đã sở hữu</label>
+      <select id="upg-select" class="upg-select" ${dis}>${options}</select>
+      <div class="upg-preview" id="upg-preview">${cardHTML(char, entry, "mini")}</div>
+      <div class="upg-mini-meta">
+        <span><i class="fa-solid fa-coins"></i>Sản lượng: <b>${fmtRate(productionOf(char, entry))}$/s</b></span>
+        <span><i class="fa-solid fa-dice"></i>Đã quay <b>${fmt(entry.rolls || 0)}</b> lần</span>
+      </div>
+    </div>
+    <div class="upg-right">
+      <div class="upg-name-row"><b>${esc(char.name)}</b>${packChip(pack)}${rarityChip(entry.rarity)}<span class="lv-chip">Lv ${entry.level}</span>${gradeChip(g)}</div>
+      <div class="upg-ladder">${ladder}</div>
+      <div class="grade-reel ${reel ? "landed" : ""}" id="grade-reel" style="--gc:${GRADES[shown].color}">
+        <span class="gr-letter" id="grade-reel-letter">${GRADES[shown].id}</span>
+        ${reelNote}
+      </div>
+      ${
+        maxed
+          ? `
+      <div class="upg-max"><i class="fa-solid fa-crown"></i> Đã đạt <b>ZZ</b> — phẩm chữ tối đa, sản lượng ×${GRADES[GRADE_MAX].mult}!</div>`
+          : `
+      <div class="gacha-odds">${odds}</div>
+      <div class="pity-row" title="Quay ${GRADE_PITY} lần liên tiếp không vượt phẩm hiện tại sẽ được tự động nâng 1 bậc. Lên phẩm sẽ reset bảo hiểm.">
+        <span><i class="fa-solid fa-shield-heart"></i> Bảo hiểm</span>
+        <span class="pity-track"><span class="pity-fill" style="width:${(pity / GRADE_PITY) * 100}%"></span></span>
+        <b>${pity}/${GRADE_PITY}</b>
+      </div>
+      <div class="gacha-btns">
+        <button class="btn btn-gold btn-gacha" id="gacha-btn-1" data-action="grade-roll" data-n="1" ${dis}>
+          <i class="fa-solid fa-dice"></i> QUAY · ${fmt(cost)}$
+        </button>
+        <button class="btn btn-gacha x10" id="gacha-btn-10" data-action="grade-roll" data-n="10" ${dis}>
+          <i class="fa-solid fa-dice"></i> QUAY ×10 · ${fmt(cost * 10)}$ <small>đảm bảo ≥1 bậc</small>
+        </button>
+      </div>
+      <p class="hint gacha-scale-hint"><i class="fa-solid fa-circle-info"></i> Chữ quay ra cao hơn sẽ thay thế phẩm hiện tại — không bao giờ tụt. Giá quay theo pack & phẩm chữ (×1.9 mỗi bậc): pack càng cao, chữ càng cao, quay càng đắt.</p>`
+      }
+    </div>`;
+  updateUpgradeAffordUI();
+}
+function updateUpgradeAffordUI() {
+  const b1 = $("#gacha-btn-1");
+  if (!b1 || !ui.upgChar || !state.collection[ui.upgChar]) return;
+  const g = gradeOf(state.collection[ui.upgChar]);
+  if (g >= GRADE_MAX) return;
+  const cost = gradeRollCost(DB.chars[ui.upgChar], g);
+  b1.classList.toggle("cant-afford", state.dollars < cost);
+  const b10 = $("#gacha-btn-10");
+  if (b10) b10.classList.toggle("cant-afford", state.dollars < cost * 10);
+}
+/* Hiệu ứng quay: chữ chạy nhanh rồi chậm dần, kết quả đã chốt trong state */
+function spinGradeReel(done) {
+  let ticks = 0,
+    finished = false;
+  const finish = () => {
+    if (!finished) {
+      finished = true;
+      done();
+    }
+  };
+  const step = () => {
+    const el = $("#grade-reel-letter");
+    const box = $("#grade-reel");
+    if (!el || !box) return finish();
+    ticks++;
+    if (ticks >= 14) {
+      box.classList.remove("spinning");
+      return finish();
+    }
+    const r = Math.floor(Math.random() * GRADES.length);
+    el.textContent = GRADES[r].id;
+    box.style.setProperty("--gc", GRADES[r].color);
+    if (ticks % 2 === 0) AudioSys.play("click");
+    setTimeout(step, 40 + ticks * ticks * 1.1);
+  };
+  const box = $("#grade-reel");
+  if (box) box.classList.add("spinning");
+  step();
+}
+function doGradeRoll(n) {
+  if (ui.gradeSpinning) return;
+  const id = ui.upgChar;
+  const entry = id && state.collection[id];
+  if (!entry) {
+    toast("Hãy chọn một nhân vật đã sở hữu.", "info");
+    return;
+  }
+  const char = DB.chars[id];
+  const from = gradeOf(entry);
+  if (from >= GRADE_MAX) {
+    toast("Nhân vật này đã đạt phẩm chữ ZZ tối đa!", "info");
+    return;
+  }
+  n = Number(n) === 10 ? 10 : 1;
+  const unit = gradeRollCost(char, from);
+  if (state.dollars < unit * n) {
+    toast(
+      `Không đủ Dollar! Quay ${n > 1 ? "×10" : "1 lần"} cần ${fmt(unit * n)}$, bạn có ${fmt(state.dollars)}$.`,
+      "error",
+    );
+    AudioSys.play("error");
+    return;
+  }
+  ui.gradeSpinning = true;
+  state.dollars -= unit * n;
+  let ups = 0,
+    forced = 0,
+    performed = 0,
+    lastRolled = from,
+    lastForced = false;
+  for (let i = 0; i < n; i++) {
+    const g = gradeOf(entry);
+    if (g >= GRADE_MAX) break;
+    performed++;
+    entry.rolls = (entry.rolls || 0) + 1;
+    const r = rollGradeIdx();
+    lastRolled = r;
+    lastForced = false;
+    if (r > g) {
+      entry.grade = r;
+      entry.gradePity = 0;
+      ups++;
+    } else {
+      entry.gradePity = (entry.gradePity || 0) + 1;
+      if (entry.gradePity >= GRADE_PITY) {
+        entry.grade = g + 1;
+        entry.gradePity = 0;
+        ups++;
+        forced++;
+        lastForced = true;
+        lastRolled = g + 1;
+      }
+    }
+  }
+  if (performed < n) state.dollars += unit * (n - performed); // chạm ZZ giữa chừng → hoàn tiền phần dư
+  const finalG = gradeOf(entry);
+  const improved = finalG > from;
+  ui.gradeReel = {
+    charId: id,
+    idx: improved ? finalG : lastRolled,
+    from,
+    improved,
+    forced: n === 1 && lastForced,
+  };
+  saveState();
+  renderHUD();
+  const sel = $("#upg-select");
+  if (sel) sel.disabled = true;
+  const b1 = $("#gacha-btn-1");
+  if (b1) b1.disabled = true;
+  const b10 = $("#gacha-btn-10");
+  if (b10) b10.disabled = true;
+  spinGradeReel(() => {
+    ui.gradeSpinning = false;
+    renderHUD();
+    renderIncome();
+    renderUpgradeMachine();
+    if (improved) {
+      const pv = $("#upg-preview");
+      if (pv) pv.classList.add("upg-flash");
+      AudioSys.play("reveal", finalG);
+      toast(
+        n > 1
+          ? `Quay ×${performed}: ${esc(char.name)} ${GRADES[from].id} → ${GRADES[finalG].id} — ${ups} lần lên phẩm${forced ? ` (${forced} bảo hiểm)` : ""}!`
+          : lastForced
+            ? `BẢO HIỂM! ${esc(char.name)} được nâng lên phẩm ${GRADES[finalG].id}!`
+            : `${esc(char.name)} quay ra ${GRADES[finalG].id} — LÊN PHẨM! Sản lượng ×${GRADES[finalG].mult}.`,
+        finalG >= 9 ? "relic" : "gold",
+        "fa-dice",
+      );
+    } else {
+      AudioSys.play("skip");
+      toast(
+        `Quay ra ${GRADES[lastRolled].id} — chưa vượt phẩm ${GRADES[from].id}. Bảo hiểm ${pityOf(entry)}/${GRADE_PITY}.`,
+        "info",
+        "fa-dice",
+      );
+    }
+  });
+}
+
 /* ---------- Render: Shop ---------- */
 function renderShop() {
   $("#shop-packs").innerHTML = CFG.packs
@@ -1719,6 +2043,7 @@ function renderShop() {
       .join("");
 
   renderOpeningQueue();
+  renderUpgradeMachine();
   updateShopNavBadge();
   updateShopAffordUI();
 }
@@ -1916,11 +2241,13 @@ function showDetail(charId) {
     const need = expToNext(entry.level);
     const pct = clamp((entry.exp / need) * 100, 0, 100);
     const lm = 1 + (entry.level - 1) * CFG.economy.level.perLevelBonus;
+    const gr = GRADES[gradeOf(entry)];
     info = `<div class="detail-name">${esc(char.name)}</div>
       <div class="detail-title">${esc(char.title || "")}</div>
       <div class="reveal-chips">${packChip(pack)} <span class="rarity-chip r${entry.rarity}">${esc(rar.name)}</span></div>
       <div class="detail-rows">
         <span>Level</span><b>Lv ${entry.level}${entry.level >= CFG.economy.level.maxLevel ? " (MAX)" : ""}</b>
+        <span>Phẩm chữ</span><b style="color:${gr.color}">${gr.id} · ×${gr.mult}</b>
         <span>EXP</span><b>${fmt(entry.exp)} / ${fmt(need)}</b>
         <span>Tỉ lệ rơi trong pack</span><b>${fmtRate(char.dropWeight)}%</b>
         <span>Sản lượng</span><b class="detail-rate">${fmtRate(productionOf(char, entry))}$/s</b>
@@ -1932,8 +2259,10 @@ function showDetail(charId) {
         <span class="f-chip">Phẩm ×${rar.productionMultiplier}</span>
         <span class="f-chip">Hiếm ×${scarcityMult(char.dropWeight).toFixed(2)}</span>
         <span class="f-chip">Level ×${lm.toFixed(2)}</span>
+        <span class="f-chip">Phẩm chữ ×${gr.mult}</span>
       </div>
-      <p class="hint">Bản sao trùng sẽ chuyển thành EXP; phẩm chất cao hơn sẽ nâng cấp thẻ, không bao giờ hạ cấp. Thu nhập chỉ chạy khi web đang mở.</p>`;
+      <p class="hint">Bản sao trùng sẽ chuyển thành EXP; phẩm chất cao hơn sẽ nâng cấp thẻ, không bao giờ hạ cấp. Thu nhập chỉ chạy khi web đang mở.</p>
+      <div><button class="btn btn-relic" data-action="goto-upgrade" data-char="${esc(char.id)}"><i class="fa-solid fa-angles-up"></i> Nâng phẩm chữ tại Cửa Hàng</button></div>`;
   } else {
     info = `<div class="detail-name">???</div>
       <div class="detail-title">Linh hồn chưa thức tỉnh</div>
@@ -2070,6 +2399,18 @@ const ACTIONS = {
   "buy-relic": (el) => buyWithRelic(el.dataset.pack),
   "finish-opening": (el) => finishOpening(el.dataset.uid),
   "finish-all": () => finishAllOpening(),
+  "grade-roll": (el) => doGradeRoll(el.dataset.n),
+  "goto-upgrade": (el) => {
+    if (ui.gradeSpinning) {
+      toast("Đang quay — chờ kết quả đã nhé.", "info");
+      return;
+    }
+    hideDetail();
+    ui.upgChar = el.dataset.char;
+    ui.gradeReel = null;
+    setView("shop");
+    $("#upgrade-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
   collect: () => collectIncome(),
   claim: (el) => claimQuest(el.dataset.quest),
   card: (el) => {
@@ -2112,6 +2453,18 @@ function bindEvents() {
     if (!el || el.disabled) return;
     const fn = ACTIONS[el.dataset.action];
     if (fn) fn(el, e);
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.id === "upg-select") {
+      if (ui.gradeSpinning) {
+        e.target.value = ui.upgChar;
+        return;
+      }
+      ui.upgChar = e.target.value;
+      ui.gradeReel = null;
+      AudioSys.play("click");
+      renderUpgradeMachine();
+    }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
