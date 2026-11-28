@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1530" />
+    <meta
+      name="description"
+      content="Collective Card Captor — game triệu hồi thẻ bài anime fantasy, sưu tập 36 nhân vật, kinh tế idle chỉ tích lũy khi mở web."
+    />
+    <title>Collective Card Captor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="logo.png" />
+  </head>
+  <body>
+    <noscript
+      ><div class="noscript-box">
+        Game cần JavaScript để hoạt động. Hãy bật JavaScript trong trình duyệt.
+      </div></noscript
+    >
+
+    <!-- Nền phép thuật -->
+    <div class="bg-aurora aurora-a" aria-hidden="true"></div>
+    <div class="bg-aurora aurora-b" aria-hidden="true"></div>
+    <div class="bg-aurora aurora-c" aria-hidden="true"></div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <!-- Màn hình chờ -->
+    <div id="loading-screen">
+      <div class="load-circle">
+        <span></span><span></span><i class="fa-solid fa-wand-sparkles"></i>
+      </div>
+      <p id="loading-msg">Đang khai mở ấn triệu hồi...</p>
+    </div>
+
+    <!-- Bảng lỗi nghiêm trọng -->
+    <div id="fatal-panel" class="hidden">
+      <div class="fatal-box">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h2>Không thể tải dữ liệu game</h2>
+        <p id="fatal-msg"></p>
+        <p class="hint">
+          Mua lẻ pack ngay tại đây với giá <b>×1.2</b> - mua xong pack sẽ chờ
+          trong <b>Ấn Đang Khai Mở</b>, hết thời gian khai mở mới nhận được thẻ.
+          Muốn giá gốc? Triệu hồi Bộ Ba Định Mệnh tại sảnh.
+        </p>
+        <button class="btn btn-gold" data-action="reload">
+          <i class="fa-solid fa-rotate-right"></i> Thử lại
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh thông tin cố định -->
+    <header id="hud">
+      <div class="brand">
+        <img
+          id="brand-logo"
+          class="brand-sigil"
+          src="logo.png"
+          alt="Logo Collective Card Captor"
+          data-logo="1"
+        />
+        <span class="brand-text"
+          ><b>Anime Gacha</b><small>Cards Collector · Qu4t</small></span
+        >
+      </div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-action="nav" data-view="lobby">
+          <i class="fa-solid fa-wand-sparkles"></i><span>Sảnh</span>
+        </button>
+        <button class="nav-btn" data-action="nav" data-view="book">
+          <i class="fa-solid fa-book-open"></i><span>Sách Sưu Tập</span>
+        </button>
+        <button class="nav-btn" data-action="nav" data-view="shop">
+          <i class="fa-solid fa-store"></i><span>Cửa Hàng</span>
+        </button>
+        <button class="nav-btn" data-action="nav" data-view="quests">
+          <i class="fa-solid fa-scroll"></i><span>Nhiệm Vụ</span>
+        </button>
+        <button class="nav-btn" data-action="nav" data-view="stats">
+          <i class="fa-solid fa-chart-column"></i><span>Thống Kê</span>
+        </button>
+      </nav>
+      <div class="resources">
+        <span class="res-chip res-dollar" title="Dollar"
+          ><i class="fa-solid fa-sack-dollar"></i><b id="hud-dollar">0</b></span
+        >
+        <span class="res-chip res-relic" title="Relic Coin"
+          ><i class="fa-solid fa-dharmachakra"></i><b id="hud-relic">0</b></span
+        >
+        <span class="res-chip res-owned" title="Nhân vật đã sưu tập"
+          ><i class="fa-solid fa-book-open"></i><b id="hud-owned">0/36</b></span
+        >
+        <span class="res-chip res-pending" title="Thu nhập đang chờ nhận"
+          ><i class="fa-solid fa-hourglass-half"></i
+          ><b id="hud-pending">+0$</b></span
+        >
+        <button
+          id="sound-btn"
+          class="sound-btn"
+          data-action="sound"
+          aria-pressed="true"
+          title="Bật / tắt toàn bộ âm thanh"
+        >
+          <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- ============ LOBBY ============ -->
+      <section id="view-lobby" class="view active" aria-label="Sảnh triệu hồi">
+        <div class="lobby-grid">
+          <div class="lobby-main">
+            <div class="panel machine-panel">
+              <div class="panel-title">
+                <i class="fa-solid fa-wand-sparkles"></i> Máy Triệu Hồi Cổ Đại
+              </div>
+              <div class="machine">
+                <span class="ring ring-outer" aria-hidden="true"></span>
+                <span class="ring ring-mid" aria-hidden="true"></span>
+                <span class="ring ring-inner" aria-hidden="true"></span>
+                <span class="machine-glow" aria-hidden="true"></span>
+                <button id="summon-btn" class="btn-summon" data-action="summon">
+                  <span class="summon-main">TRIỆU HỒI</span>
+                  <span class="summon-sub">SUMMON</span>
+                </button>
+              </div>
+              <div class="machine-meta">
+                <span id="machine-round" class="round-chip"></span>
+                <span id="summon-hint" class="hint"></span>
+              </div>
+              <div id="price-strip" class="price-strip"></div>
+            </div>
+
+            <div class="panel trio-panel">
+              <div class="trio-head">
+                <div class="panel-title">
+                  <i class="fa-solid fa-layer-group"></i> Bộ Ba Định Mệnh
+                </div>
+                <button
+                  id="refresh-btn"
+                  class="btn btn-relic"
+                  data-action="refresh"
+                >
+                  <i class="fa-solid fa-rotate"></i> Đổi mới ·
+                  <span id="refresh-cost">3</span>
+                  <i class="fa-solid fa-dharmachakra"></i>
+                </button>
+              </div>
+              <div id="trio-slots" class="trio-slots"></div>
+            </div>
+          </div>
+
+          <aside class="lobby-side">
+            <div class="panel income-panel">
+              <div class="panel-title">
+                <i class="fa-solid fa-hourglass-half"></i> Thu Nhập Thần Lực
+              </div>
+              <div class="income-big">
+                <span id="income-pending">0$</span
+                ><span class="income-label">đang chờ nhận</span>
+              </div>
+              <div class="income-rates">
+                <span
+                  ><i class="fa-solid fa-bolt"></i>
+                  <b id="income-rate-s">0$/s</b></span
+                >
+                <span
+                  ><i class="fa-solid fa-clock"></i>
+                  <b id="income-rate-m">0$/phút</b></span
+                >
+              </div>
+              <button
+                id="collect-btn"
+                class="btn btn-gold btn-collect"
+                data-action="collect"
+              >
+                <i class="fa-solid fa-hand-holding-dollar"></i> NHẬN TẤT CẢ
+              </button>
+              <p class="income-note hint">
+                <i class="fa-solid fa-circle-info"></i> Thu nhập chỉ tích lũy
+                khi web đang mở, tắt web hoặc tắt máy sẽ không sinh tiền.
+              </p>
+              <div
+                id="income-floats"
+                class="income-floats"
+                aria-hidden="true"
+              ></div>
+            </div>
+            <div class="panel quests-panel">
+              <div class="panel-title">
+                <i class="fa-solid fa-scroll"></i> Nhiệm Vụ Tân Thủ
+              </div>
+              <div id="quest-list" class="quest-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ COLLECTION BOOK ============ -->
+      <section id="view-book" class="view" aria-label="Sách sưu tập">
+        <div class="panel book-top">
+          <div class="panel-title">
+            <i class="fa-solid fa-book-open"></i> Sách Sưu Tập Linh Hồn
+          </div>
+          <div class="book-progress">
+            <div class="bar"><span id="book-progress-fill"></span></div>
+            <span id="book-progress-text">0/36</span>
+          </div>
+        </div>
+        <div id="book" class="book">
+          <div id="book-left" class="book-page page-left"></div>
+          <div class="book-spine" aria-hidden="true"></div>
+          <div id="book-right" class="book-page page-right"></div>
+        </div>
+        <div class="book-controls">
+          <button id="book-prev" class="btn btn-ghost" data-action="flip-prev">
+            <i class="fa-solid fa-chevron-left"></i> Trang trước
+          </button>
+          <span id="book-indicator" class="hint"></span>
+          <button id="book-next" class="btn btn-ghost" data-action="flip-next">
+            Trang sau <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ SHOP ============ -->
+      <section id="view-shop" class="view" aria-label="Cửa hàng">
+        <div class="panel shop-head">
+          <div>
+            <div class="panel-title">
+              <i class="fa-solid fa-store"></i> Cửa Hàng Ấn Triệu Hồi
+            </div>
+            <p class="hint">
+              Pack chỉ được mua thông qua Bộ Ba Định Mệnh tại sảnh - cửa hàng
+              hiển thị thông tin và tỉ lệ.
+            </p>
+          </div>
+          <button class="btn btn-gold" data-action="goto-lobby">
+            <i class="fa-solid fa-wand-sparkles"></i> Đến Máy Triệu Hồi
+          </button>
+        </div>
+        <div class="panel opening-panel">
+          <div class="panel-title">
+            <i class="fa-solid fa-hourglass-half"></i> Ấn Đang Khai Mở
+          </div>
+          <div id="opening-queue" class="opening-queue"></div>
+        </div>
+        <div id="shop-packs" class="shop-grid"></div>
+        <div class="panel odds-panel">
+          <div class="panel-title">
+            <i class="fa-solid fa-gem"></i> Tỉ Lệ Phẩm Chất - 11 Bậc
+          </div>
+          <div id="rarity-table" class="rarity-table"></div>
+        </div>
+      </section>
+
+      <!-- ============ STATISTICS ============ -->
+      <section id="view-stats" class="view" aria-label="Thống kê">
+        <div id="stats-grid" class="stats-grid"></div>
+        <div class="stats-cols">
+          <div class="panel">
+            <div class="panel-title">
+              <i class="fa-solid fa-box-open"></i> Pack Đã Mở Theo Loại
+            </div>
+            <div id="stats-pack-bars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <i class="fa-solid fa-chart-column"></i> Phân Bố Phẩm Chất Đã Nhận
+            </div>
+            <div id="stats-rarity-dist"></div>
+          </div>
+        </div>
+        <div class="stats-cols">
+          <div class="panel">
+            <div class="panel-title">
+              <i class="fa-solid fa-crown"></i> Nhân Vật Sản Lượng Cao Nhất
+            </div>
+            <div id="stats-best-char"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <i class="fa-solid fa-star"></i> Phẩm Chất Cao Nhất Từng Nhận
+            </div>
+            <div id="stats-best-rarity"></div>
+          </div>
+        </div>
+        <div class="panel stats-account">
+          <div id="stats-account"></div>
+          <button class="btn btn-danger-ghost" data-action="ask-reset">
+            <i class="fa-solid fa-trash-can"></i> Xóa dữ liệu lưu
+          </button>
+        </div>
+      </section>
+
+      <section class="view" id="view-quests">
+        <div class="quests-grid">
+          <div class="panel">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-calendar-day"></i> Nhiệm Vụ Hằng Ngày
+              <span class="quest-reset daily-reset"></span>
+            </h2>
+            <div class="quest-list" id="daily-quest-list"></div>
+            <p class="hint quest-note">
+              Làm mới lúc 00:00 mỗi ngày - phần thưởng nhận lại mỗi ngày.
+            </p>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-trophy"></i> Nhiệm Vụ Cố Định
+              <span class="quest-reset" id="fixed-left-count"></span>
+            </h2>
+            <div class="quest-list" id="fixed-quest-list"></div>
+            <p class="hint quest-note">
+              Mỗi nhiệm vụ chỉ nhận một lần duy nhất — nhận xong sẽ biến mất
+              khỏi danh sách.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay kết quả mở pack -->
+    <div
+      id="reveal-overlay"
+      class="overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Kết quả mở pack"
+    ></div>
+    <!-- Overlay chi tiết thẻ -->
+    <div
+      id="detail-overlay"
+      class="overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Chi tiết nhân vật"
+    ></div>
+    <!-- Overlay xác nhận -->
+    <div
+      id="confirm-overlay"
+      class="overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Xác nhận"
+    ></div>
+    <!-- Thông báo -->
+    <div id="toast-stack" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
