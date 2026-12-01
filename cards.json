@@ -209,7 +209,7 @@
       "desc": "Mở 3 pack bất kỳ",
       "type": "openPacks",
       "target": 3,
-      "reward": { "dollars": 1000 }
+      "reward": { "dollars": 3000 }
     },
     {
       "id": "q_earn_2500",
@@ -227,7 +227,7 @@
       "desc": "Mở 15 pack",
       "type": "openPacks",
       "target": 15,
-      "reward": { "relicCoins": 5 }
+      "reward": { "dollars": 5000, "relicCoins": 5 }
     },
     {
       "id": "q_open_40",
@@ -254,7 +254,7 @@
       "desc": "Sưu tập 5 nhân vật khác nhau",
       "type": "collectChars",
       "target": 5,
-      "reward": { "dollars": 1000 }
+      "reward": { "dollars": 5000 }
     },
     {
       "id": "q_chars_12",
@@ -373,6 +373,26 @@
       "charId": "thy_09",
       "target": 1,
       "reward": { "dollars": 6000000, "relicCoins": 30 }
+    },
+    {
+      "id": "q_own_rikka",
+      "scope": "fixed",
+      "title": "Hội Chứng Thanh Xuân",
+      "desc": "Sở hữu Rikka Inohana",
+      "type": "ownChar",
+      "charId": "low_09",
+      "target": 1,
+      "reward": { "dollars": 500000, "relicCoins": 10 }
+    },
+    {
+      "id": "q_own_mai",
+      "scope": "fixed",
+      "title": "Sự Tan Biến Có Chủ Đích",
+      "desc": "Sở hữu Mai Sakurajima",
+      "type": "ownChar",
+      "charId": "aq_09",
+      "target": 1,
+      "reward": { "dollars": 70000000, "relicCoins": 50 }
     },
     {
       "id": "q_rainbow_5",
@@ -593,7 +613,7 @@
       "name": "Hanaori Meteor",
       "title": "Dù thời gian có sang trang hay chiến trường đổi dời, ngọn lửa chiến đấu của Meteor vẫn lao thẳng tới như một vệt sao băng rực sáng.",
       "image": "https://i.pinimg.com/736x/b7/85/36/b78536df5b9544394605287aac8b5593.jpg",
-      "icon": "fa-superpowers",
+      "icon": "fa-jedi",
       "dropWeight": 20,
       "baseProduction": 3.3
     },
