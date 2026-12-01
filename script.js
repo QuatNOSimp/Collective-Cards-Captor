@@ -117,11 +117,11 @@ const GRADES = [
   { id: "D", mult: 1.45, weight: 16, color: "#57c7a3" },
   { id: "C", mult: 1.75, weight: 10, color: "#35d98b" },
   { id: "B", mult: 2.1, weight: 6.5, color: "#7fd4ff" },
-  { id: "A", mult: 2.6, weight: 4.2, color: "#6ea8ff" },
-  { id: "S", mult: 3.2, weight: 2.5, color: "#f5c542" },
-  { id: "SS", mult: 4, weight: 1.4, color: "#ffd76a" },
-  { id: "SSS", mult: 5, weight: 0.75, color: "#ff9d47" },
-  { id: "X", mult: 6.5, weight: 0.4, color: "#ff8fb8" },
+  { id: "A", mult: 3, weight: 4.2, color: "#6ea8ff" },
+  { id: "S", mult: 4, weight: 2.5, color: "#f5c542" },
+  { id: "SS", mult: 5.5, weight: 1.4, color: "#ffd76a" },
+  { id: "SSS", mult: 6.25, weight: 0.75, color: "#ff9d47" },
+  { id: "X", mult: 7.8, weight: 0.4, color: "#ff8fb8" },
   { id: "XX", mult: 8.5, weight: 0.2, color: "#ff5f7a" },
   { id: "Z", mult: 11, weight: 0.1, color: "#e879f9" },
   { id: "ZZ", mult: 15, weight: 0.05, color: "#ffe9a8" },
@@ -1443,7 +1443,7 @@ function cardHTML(char, entry, mode) {
       <div class="card-name">${owned ? esc(char.name) : "???"}</div>
       ${
         owned
-          ? `<div class="card-meta"><span class="rarity-chip r${rIdx}">${esc(DB.rarities[rIdx].name)}</span><span class="lv-chip">Lv ${entry.level}</span>${gradeChip(gradeOf(entry))}${gradeChip(gradeOf(entry))}</div>
+          ? `<div class="card-meta"><span class="rarity-chip r${rIdx}">${esc(DB.rarities[rIdx].name)}</span><span class="lv-chip">Lv ${entry.level}</span>${gradeChip(gradeOf(entry))}</div>
            <div class="card-prod"><i class="fa-solid fa-coins"></i>${fmtRate(prod)}$/s</div>`
           : `<div class="card-lock"><i class="fa-solid fa-lock"></i><span>Chưa khám phá</span></div>`
       }
@@ -1708,7 +1708,7 @@ function renderBook() {
   renderBookPages();
   const owned = ownedCount();
   const totalChars = CFG.characters.length;
-  const totalSpreads = CFG.packs.length / 2;
+  const totalSpreads = CFG.packs.length;
   $("#book-progress-fill").style.width = (owned / totalChars) * 100 + "%";
   $("#book-progress-text").textContent = `${owned}/${totalChars}`;
   $("#book-indicator").textContent =
@@ -1776,19 +1776,6 @@ function renderUpgradeMachine() {
   const cost = maxed ? 0 : gradeRollCost(char, g);
   const dis = ui.gradeSpinning ? "disabled" : "";
 
-  const options = CFG.packs
-    .map((p) => {
-      const list = DB.byPack[p.id].filter((c) => state.collection[c.id]);
-      if (!list.length) return "";
-      return `<optgroup label="${esc(p.name)}">${list
-        .map((c) => {
-          const e = state.collection[c.id];
-          return `<option value="${esc(c.id)}" ${c.id === ui.upgChar ? "selected" : ""}>[${GRADES[gradeOf(e)].id}] ${esc(c.name)} · Lv ${e.level}</option>`;
-        })
-        .join("")}</optgroup>`;
-    })
-    .join("");
-
   const ladder = GRADES.map((gr, i) => {
     const st =
       i < g ? "passed" : i === g ? "current" : i === g + 1 ? "next" : "future";
@@ -1813,45 +1800,47 @@ function renderUpgradeMachine() {
       `<span class="go-chip ${i > g ? "win" : ""}" style="--gc:${gr.color}" title="Tỉ lệ quay ra ${gr.id} · ×${gr.mult} sản lượng"><b>${gr.id}</b><small>${fmtRate(gr.weight)}%</small></span>`,
   ).join("");
 
-  wrap.innerHTML = `
-    <div class="upg-left">
-      <label class="upg-label" for="upg-select"><i class="fa-solid fa-user-pen"></i> Chọn nhân vật đã sở hữu</label>
-      <select id="upg-select" class="upg-select" ${dis}>${options}</select>
-      <div class="upg-preview" id="upg-preview">${cardHTML(char, entry, "mini")}</div>
-      <div class="upg-mini-meta">
-        <span><i class="fa-solid fa-coins"></i>Sản lượng: <b>${fmtRate(productionOf(char, entry))}$/s</b></span>
-        <span><i class="fa-solid fa-dice"></i>Đã quay <b>${fmt(entry.rolls || 0)}</b> lần</span>
-      </div>
+  wrap.innerHTML = `<div class="upg-left">
+    <span class="upg-label"><i class="fa-solid fa-user-pen"></i> Linh hồn đang chọn</span>
+    <div class="upg-preview" id="upg-preview">
+      <button type="button" class="upg-preview-btn" data-action="open-picker" ${dis} title="Nhấn để chọn nhân vật khác" aria-label="Đổi nhân vật để quay phẩm chữ">
+        ${cardHTML(char, entry, "reveal")}
+        <span class="upg-swap-badge"><i class="fa-solid fa-repeat"></i> Đổi nhân vật</span>
+      </button>
     </div>
-    <div class="upg-right">
-      <div class="upg-name-row"><b>${esc(char.name)}</b>${packChip(pack)}${rarityChip(entry.rarity)}<span class="lv-chip">Lv ${entry.level}</span>${gradeChip(g)}</div>
-      <div class="upg-ladder">${ladder}</div>
-      <div class="grade-reel ${reel ? "landed" : ""}" id="grade-reel" style="--gc:${GRADES[shown].color}">
-        <span class="gr-letter" id="grade-reel-letter">${GRADES[shown].id}</span>
-        ${reelNote}
-      </div>
-      ${
-        maxed
-          ? `
-      <div class="upg-max"><i class="fa-solid fa-crown"></i> Đã đạt <b>ZZ</b> — phẩm chữ tối đa, sản lượng ×${GRADES[GRADE_MAX].mult}!</div>`
-          : `
-      <div class="gacha-odds">${odds}</div>
-      <div class="pity-row" title="Quay ${GRADE_PITY} lần liên tiếp không vượt phẩm hiện tại sẽ được tự động nâng 1 bậc. Lên phẩm sẽ reset bảo hiểm.">
-        <span><i class="fa-solid fa-shield-heart"></i> Bảo hiểm</span>
-        <span class="pity-track"><span class="pity-fill" style="width:${(pity / GRADE_PITY) * 100}%"></span></span>
-        <b>${pity}/${GRADE_PITY}</b>
-      </div>
-      <div class="gacha-btns">
-        <button class="btn btn-gold btn-gacha" id="gacha-btn-1" data-action="grade-roll" data-n="1" ${dis}>
-          <i class="fa-solid fa-dice"></i> QUAY · ${fmt(cost)}$
-        </button>
-        <button class="btn btn-gacha x10" id="gacha-btn-10" data-action="grade-roll" data-n="10" ${dis}>
-          <i class="fa-solid fa-dice"></i> QUAY ×10 · ${fmt(cost * 10)}$ <small>đảm bảo ≥1 bậc</small>
-        </button>
-      </div>
-      <p class="hint gacha-scale-hint"><i class="fa-solid fa-circle-info"></i> Chữ quay ra cao hơn sẽ thay thế phẩm hiện tại — không bao giờ tụt. Giá quay theo pack & phẩm chữ (×1.9 mỗi bậc): pack càng cao, chữ càng cao, quay càng đắt.</p>`
-      }
-    </div>`;
+    <p class="hint upg-pick-hint"><i class="fa-solid fa-hand-pointer"></i> Nhấn vào thẻ để mở danh sách linh hồn.</p>
+    <div class="upg-mini-meta">
+      <span><i class="fa-solid fa-coins"></i>Sản lượng: <b>${fmtRate(productionOf(char, entry))}$/s</b></span>
+      <span><i class="fa-solid fa-dice"></i>Đã quay <b>${fmt(entry.rolls || 0)}</b> lần</span>
+    </div>
+  </div>
+  <div class="upg-right">
+    <div class="upg-name-row"><b>${esc(char.name)}</b>${packChip(pack)}${rarityChip(entry.rarity)}<span class="lv-chip">Lv ${entry.level}</span>${gradeChip(g)}</div>
+    <div class="upg-ladder">${ladder}</div>
+    <div class="grade-reel ${reel ? "landed" : ""}" id="grade-reel" style="--gc:${GRADES[shown].color}">
+      <span class="gr-letter" id="grade-reel-letter">${GRADES[shown].id}</span>
+      ${reelNote}
+    </div>
+    ${
+      maxed
+        ? `<div class="upg-max"><i class="fa-solid fa-crown"></i> Đã đạt <b>ZZ</b> — phẩm chữ tối đa, sản lượng ×${GRADES[GRADE_MAX].mult}!</div>`
+        : `<div class="gacha-odds">${odds}</div>
+    <div class="pity-row" title="Quay ${GRADE_PITY} lần liên tiếp không vượt phẩm hiện tại sẽ được tự động nâng 1 bậc. Lên phẩm sẽ reset bảo hiểm.">
+      <span><i class="fa-solid fa-shield-heart"></i> Bảo hiểm</span>
+      <span class="pity-track"><span class="pity-fill" style="width:${(pity / GRADE_PITY) * 100}%"></span></span>
+      <b>${pity}/${GRADE_PITY}</b>
+    </div>
+    <div class="gacha-btns">
+      <button class="btn btn-gold btn-gacha" id="gacha-btn-1" data-action="grade-roll" data-n="1" ${dis}>
+        <i class="fa-solid fa-dice"></i> QUAY · ${fmt(cost)}$
+      </button>
+      <button class="btn btn-gacha x10" id="gacha-btn-10" data-action="grade-roll" data-n="10" ${dis}>
+        <i class="fa-solid fa-dice"></i> QUAY ×10 · ${fmt(cost * 10)}$ <small>đảm bảo ≥1 bậc</small>
+      </button>
+    </div>
+    <p class="hint gacha-scale-hint"><i class="fa-solid fa-circle-info"></i> Chữ quay ra cao hơn sẽ thay thế phẩm hiện tại — không bao giờ tụt. Giá quay theo pack & phẩm chữ (×1.9 mỗi bậc): pack càng cao, chữ càng cao, quay càng đắt.</p>`
+    }
+  </div>`;
   updateUpgradeAffordUI();
 }
 function updateUpgradeAffordUI() {
@@ -1863,6 +1852,216 @@ function updateUpgradeAffordUI() {
   b1.classList.toggle("cant-afford", state.dollars < cost);
   const b10 = $("#gacha-btn-10");
   if (b10) b10.classList.toggle("cant-afford", state.dollars < cost * 10);
+  /* ---------- Bộ chọn linh hồn: nhấn vào thẻ ở Máy Phẩm Chữ ---------- */
+  ui.pickerPack = "all";
+  ui.pickerQuery = "";
+  ui.pickerOpen = false;
+
+  const foldVN = (s) =>
+    String(s)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d");
+
+  function ensureCharPicker() {
+    let ov = $("#char-picker-overlay");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "char-picker-overlay";
+      ov.className = "overlay hidden";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      ov.setAttribute("aria-label", "Chọn nhân vật để quay phẩm chữ");
+      document.body.appendChild(ov);
+      ov.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeCharPicker();
+      });
+    }
+    return ov;
+  }
+
+  function openCharPicker() {
+    if (ui.pickerOpen) return;
+    if (ui.gradeSpinning) {
+      toast("Đang quay — chờ kết quả đã nhé.", "info");
+      return;
+    }
+    if (!Object.keys(state.collection).length) {
+      toast(
+        "Chưa có linh hồn nào để chọn — hãy triệu hồi ở Sảnh trước.",
+        "info",
+      );
+      return;
+    }
+    if (ui.pickerPack !== "all" && !DB.packs[ui.pickerPack])
+      ui.pickerPack = "all";
+    const ov = ensureCharPicker();
+    ui.pickerOpen = true;
+    ov.innerHTML = `<div class="picker-box">
+    <button class="overlay-close" data-action="close-picker" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+    <div class="picker-head">
+      <span class="picker-sigil">${brandSigilSVG()}</span>
+      <div><b>Chọn Linh Hồn Quay Phẩm</b><small>Nhấn vào một nhân vật để đưa vào Máy Gacha Phẩm Chữ — chỉ linh hồn đã thức tỉnh mới quay được phẩm.</small></div>
+    </div>
+    <label class="picker-search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="picker-search" type="search" placeholder="Tìm linh hồn... (gõ không dấu cũng được)" autocomplete="off" aria-label="Tìm nhân vật"></label>
+    <div class="picker-packs" id="picker-packs"></div>
+    <div class="picker-grid" id="picker-grid"></div>
+    <div class="picker-foot"><span id="picker-count"></span><span class="hint"><i class="fa-solid fa-keyboard"></i> Esc để đóng</span></div>
+  </div>`;
+    ov.classList.remove("hidden");
+    const inp = $("#picker-search");
+    if (inp) inp.value = ui.pickerQuery;
+    updateCharPickerGrid();
+    AudioSys.play("flip");
+    if (inp) inp.focus();
+    const sel = $(".pick-tile.selected", ov);
+    if (sel) sel.scrollIntoView({ block: "nearest" });
+  }
+
+  function pickerTileHTML(c) {
+    const e = state.collection[c.id];
+    const p = DB.packs[c.packId];
+    const g = gradeOf(e);
+    const sel = c.id === ui.upgChar;
+    return `<button type="button" class="pick-tile r${e.rarity} ${sel ? "selected" : ""}" data-action="pick-char" data-char="${esc(c.id)}" style="--pc:${esc(p.color)}" aria-pressed="${sel}" aria-label="${esc(c.name)}, phẩm ${GRADES[g].id}, cấp ${e.level}" title="${esc(c.name)} · phẩm ${GRADES[g].id} · Lv ${e.level}">
+    <span class="pick-art">${artHTML(c, true)}
+      <span class="pick-pack">${packArtSVG(p, 16)}</span>
+      <span class="pick-grade" style="--gc:${GRADES[g].color}">${GRADES[g].id}</span>
+      ${sel ? `<span class="pick-check"><i class="fa-solid fa-check"></i></span>` : ""}
+    </span>
+    <span class="pick-name">${esc(c.name)}</span>
+    <span class="pick-meta">${rarityChip(e.rarity)}<span class="lv-chip">Lv ${e.level}</span></span>
+    <span class="pick-prod"><i class="fa-solid fa-coins"></i>${fmtRate(productionOf(c, e))}$/s</span>
+  </button>`;
+  }
+
+  function updateCharPickerGrid() {
+    const grid = $("#picker-grid");
+    if (!grid) return;
+    const q = foldVN(ui.pickerQuery.trim());
+    const list = [];
+    for (const p of CFG.packs) {
+      if (ui.pickerPack !== "all" && ui.pickerPack !== p.id) continue;
+      for (const c of DB.byPack[p.id]) {
+        if (!state.collection[c.id]) continue;
+        if (q && !foldVN(c.name).includes(q)) continue;
+        list.push(c);
+      }
+    }
+    const packsEl = $("#picker-packs");
+    if (packsEl) {
+      packsEl.innerHTML =
+        `<button type="button" class="picker-chip ${ui.pickerPack === "all" ? "active" : ""}" data-action="picker-pack" data-pack="all"><i class="fa-solid fa-layer-group"></i>Tất cả<b>${ownedCount()}</b></button>` +
+        CFG.packs
+          .map((p) => {
+            const n = ownedInPack(p.id);
+            return `<button type="button" class="picker-chip ${ui.pickerPack === p.id ? "active" : ""} ${n ? "" : "none"}" data-action="picker-pack" data-pack="${esc(p.id)}" style="--pc:${esc(p.color)}" title="${esc(p.name)} · ${n}/9 linh hồn">${packArtSVG(p, 16)}${esc(p.name)}<b>${n}</b></button>`;
+          })
+          .join("");
+    }
+    grid.innerHTML = list.length
+      ? list.map(pickerTileHTML).join("")
+      : `<div class="picker-empty"><i class="fa-solid fa-ghost"></i><p>${
+          q
+            ? `Không tìm thấy linh hồn nào khớp “${esc(ui.pickerQuery.trim())}”.`
+            : ui.pickerPack !== "all"
+              ? `Chưa thức tỉnh linh hồn nào thuộc pack ${esc(DB.packs[ui.pickerPack].name)} — hãy mở pack này trước.`
+              : "Chưa có linh hồn nào."
+        }</p></div>`;
+    const cnt = $("#picker-count");
+    if (cnt)
+      cnt.innerHTML = `Đang hiển thị <b>${list.length}</b> / ${ownedCount()} linh hồn đã thức tỉnh`;
+  }
+
+  function closeCharPicker(silent = false) {
+    const ov = $("#char-picker-overlay");
+    if (!ov || ov.classList.contains("hidden")) return;
+    ov.classList.add("hidden");
+    ov.innerHTML = "";
+    ui.pickerOpen = false;
+    if (!silent) AudioSys.play("click");
+    const btn = $("#upg-preview .upg-preview-btn");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function choosePickerChar(id) {
+    if (ui.gradeSpinning) {
+      toast("Đang quay — chờ kết quả đã nhé.", "info");
+      return;
+    }
+    if (!id || !state.collection[id]) return;
+    const changed = ui.upgChar !== id;
+    ui.upgChar = id;
+    ui.gradeReel = null;
+    closeCharPicker(true);
+    renderUpgradeMachine();
+    if (changed) {
+      const pv = $("#upg-preview");
+      if (pv) {
+        pv.classList.remove("upg-flash");
+        void pv.offsetWidth;
+        pv.classList.add("upg-flash");
+        setTimeout(() => pv.classList.remove("upg-flash"), 900);
+      }
+      AudioSys.play("refresh");
+    } else {
+      AudioSys.play("click");
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-action]");
+    if (!el || el.disabled) return;
+    switch (el.dataset.action) {
+      case "open-picker":
+        openCharPicker();
+        break;
+      case "close-picker":
+        closeCharPicker();
+        break;
+      case "pick-char":
+        choosePickerChar(el.dataset.char);
+        break;
+      case "picker-pack":
+        ui.pickerPack = el.dataset.pack;
+        updateCharPickerGrid();
+        AudioSys.play("click");
+        break;
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target && e.target.id === "picker-search") {
+      ui.pickerQuery = e.target.value;
+      updateCharPickerGrid();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!ui.pickerOpen) return;
+    if (e.key === "Escape") {
+      closeCharPicker();
+      return;
+    }
+    if (e.key === "Tab") {
+      const ov = $("#char-picker-overlay");
+      if (!ov) return;
+      const focusables = $$("button, input", ov).filter(
+        (el) => !el.disabled && el.offsetParent !== null,
+      );
+      if (!focusables.length) return;
+      const first = focusables[0],
+        last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        last.focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        first.focus();
+        e.preventDefault();
+      }
+    }
+  });
 }
 /* Hiệu ứng quay: chữ chạy nhanh rồi chậm dần, kết quả đã chốt trong state */
 function spinGradeReel(done) {
@@ -2059,12 +2258,6 @@ function renderStats() {
       c: "#6ea8ff",
     },
     {
-      icon: "fa-book-open",
-      label: "Nhân vật đã khám phá",
-      value: `${ownedCount()}/36`,
-      c: "#6ea8ff",
-    },
-    {
       icon: "fa-sack-dollar",
       label: "Tổng Dollar đã kiếm",
       value: fmt(state.stats.totalEarned) + "$",
@@ -2149,9 +2342,6 @@ function renderStats() {
         <span class="hint">Đã nhận ${fmt(state.stats.rarityCounts[bi])} lần · hệ số sản xuất ×${DB.rarities[bi].productionMultiplier}</span>
         <span class="hint">Bậc ${bi + 1}/11 trong thang phẩm chất.</span></div>`
       : `<div class="empty-note">Chưa nhận phẩm chất nào - mở pack đầu tiên đi!</div>`;
-
-  $("#stats-account").innerHTML =
-    `<span><i class="fa-solid fa-floppy-disk"></i>Lưu lần cuối: ${new Date(state.lastSaved).toLocaleTimeString("vi-VN")} · Tự động lưu mỗi ${CFG.currencies.autosaveSeconds}s · Thu nhập chỉ chạy khi mở web · ${esc(CFG.meta.version || "Beta")}</span>`;
 }
 
 /* ---------- Overlay: kết quả mở pack ---------- */
